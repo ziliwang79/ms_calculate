@@ -5,23 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="楓之谷計算機" />
-  <meta name="theme-color" content="#f3f5f8" />
+  <meta name="theme-color" content="#0f1115" />
   <title>楓之谷交易與幣值計算機</title>
   <style>
     :root {
-      --bg: #f3f5f8;
-      --card: #ffffff;
-      --primary: #1a5fb4;
-      --primary-hover: #154d92;
-      --best-bg: #e6f4ea;
-      --best-border: #34a853;
-      --best-text: #137333;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d1d5db;
-      --danger: #dc2626;
+      color-scheme: dark;
+      --bg: #0f1115;
+      --card: #181b20;
+      --input-bg: #111318;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --best-bg: #102a1c;
+      --best-border: #22c55e;
+      --best-text: #4ade80;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2c313c;
+      --danger: #f87171;
     }
 
     * {
@@ -50,7 +52,7 @@
     header h1 {
       font-size: 1.35rem;
       margin: 0 0 4px;
-      color: #111827;
+      color: #f9fafb;
     }
 
     header p {
@@ -63,10 +65,11 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: #e5e7eb;
+      background: #1e2229;
       padding: 5px;
       border-radius: 12px;
       margin-bottom: 16px;
+      border: 1px solid #262a33;
     }
 
     .tab-btn {
@@ -76,15 +79,15 @@
       border-radius: 9px;
       font-size: 0.95rem;
       font-weight: 700;
-      color: #4b5563;
+      color: #9ca3af;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .tab-btn.active {
       background: var(--card);
-      color: var(--primary);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      color: #60a5fa;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     }
 
     .panel {
@@ -97,9 +100,10 @@
 
     .card {
       background: var(--card);
+      border: 1px solid #252932;
       border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
       margin-bottom: 14px;
     }
 
@@ -108,8 +112,8 @@
       font-weight: 700;
       margin: 0 0 12px;
       padding-bottom: 8px;
-      border-bottom: 1px solid #f0f0f0;
-      color: #111827;
+      border-bottom: 1px solid #262a33;
+      color: #f3f4f6;
     }
 
     .grid-2 {
@@ -133,13 +137,15 @@
       font-size: 0.85rem;
       font-weight: 600;
       margin-bottom: 4px;
-      color: #374151;
+      color: #d1d5db;
     }
 
     .field input {
       width: 100%;
       padding: 10px 12px;
       font-size: 1rem;
+      background: var(--input-bg);
+      color: #f9fafb;
       border: 1px solid var(--border);
       border-radius: 8px;
       outline: none;
@@ -148,7 +154,7 @@
 
     .field input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.12);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
     }
 
     .tax-group {
@@ -160,7 +166,7 @@
       font-size: 0.85rem;
       font-weight: 600;
       margin-bottom: 6px;
-      color: #374151;
+      color: #d1d5db;
     }
 
     .radio-row {
@@ -190,14 +196,15 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      background: #f9fafb;
+      background: var(--input-bg);
+      color: #d1d5db;
       transition: all 0.15s;
     }
 
     .radio-pill input:checked + span {
-      background: #eff6ff;
+      background: rgba(59, 130, 246, 0.16);
       border-color: var(--primary);
-      color: var(--primary);
+      color: #60a5fa;
     }
 
     .btn-row {
@@ -223,8 +230,8 @@
     }
 
     .btn-secondary {
-      background: #f3f4f6;
-      color: #374151;
+      background: #232730;
+      color: #e5e7eb;
       border: 1px solid var(--border);
       padding: 12px;
       border-radius: 10px;
@@ -234,7 +241,7 @@
     }
 
     .btn-secondary:hover {
-      background: #e5e7eb;
+      background: #2d323e;
     }
 
     .error-msg {
@@ -246,11 +253,11 @@
     }
 
     .strategy-item {
-      border: 1px solid #e5e7eb;
+      border: 1px solid #282d37;
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 10px;
-      background: #fafafa;
+      background: #13161b;
     }
 
     .strategy-item.best {
@@ -269,11 +276,12 @@
     .strategy-name {
       font-weight: 700;
       font-size: 0.95rem;
+      color: #f3f4f6;
     }
 
     .badge-best {
       display: inline-block;
-      background: var(--best-text);
+      background: #16a34a;
       color: #fff;
       font-size: 0.75rem;
       padding: 2px 8px;
@@ -285,7 +293,7 @@
       font-weight: 800;
       font-size: 1.05rem;
       white-space: nowrap;
-      color: #111827;
+      color: #f9fafb;
     }
 
     .strategy-item.best .strategy-price {
@@ -298,24 +306,24 @@
       flex-wrap: wrap;
       gap: 4px;
       font-size: 0.84rem;
-      color: #4b5563;
+      color: #9ca3af;
     }
 
     .breakeven-box {
-      background: #eff6ff;
+      background: rgba(59, 130, 246, 0.14);
       border-left: 4px solid var(--primary);
       padding: 10px 12px;
       border-radius: 6px;
       font-size: 0.9rem;
       font-weight: 600;
-      color: #1e40af;
+      color: #93c5fd;
       margin-top: 6px;
     }
 
     .rate-line {
       font-size: 0.92rem;
       margin: 6px 0;
-      color: #374151;
+      color: #d1d5db;
     }
 
     .rate-verdict {
@@ -323,6 +331,7 @@
       padding: 10px 12px;
       border-radius: 8px;
       background: var(--best-bg);
+      border: 1px solid rgba(34, 197, 94, 0.35);
       color: var(--best-text);
       font-weight: 700;
       font-size: 0.95rem;
@@ -352,7 +361,7 @@
     <!-- ==================== 分頁一：跨服買裝計算 ==================== -->
     <div id="panel-equip" class="panel active">
       <div class="card">
-        <div class="card-title">當前市價參數設定 </div>
+        <div class="card-title">當前市價參數設定</div>
         <div class="grid-2">
           <div class="field">
             <label for="eq_cash">目標物現金價（台幣）</label>
@@ -420,7 +429,7 @@
     <!-- ==================== 分頁二：幣值與點數換算 ==================== -->
     <div id="panel-rate" class="panel">
       <div class="card">
-        <div class="card-title">幣值相關設定 </div>
+        <div class="card-title">幣值相關設定</div>
         <div class="grid-2">
           <div class="field">
             <label for="rt_player">收幣幣值（萬 / 1台幣）</label>
@@ -532,187 +541,4 @@
       }
 
       const effHome = (homeRateWan / 10000) * (1 - tax);
-      const effChal = (chalRateWan / 10000) * (1 - tax);
-      const mesoForFee = (feePts / mmSellPts) * 10;
-      const chalGrossItem = itemMeso / (1 - tax);
-
-      const opt1 = {
-        name: "直接現金購買",
-        ntd: itemCash,
-        detail: `直接付款 ${fmtInt(itemCash)} 元`
-      };
-
-      const opt2 = {
-        name: "挑戰服收幣 + 現金付手續費",
-        ntd: (itemMeso / effChal) + feePts,
-        detail: `挑戰服收 ${fmtDec(chalGrossItem)} 億 + 現金 ${fmtInt(feePts)} 點`
-      };
-
-      const homeGrossForFee = mesoForFee / (1 - tax);
-      const opt3 = {
-        name: "挑戰服收幣 + 本服楓點付手續費",
-        ntd: (itemMeso / effChal) + (mesoForFee / effHome),
-        detail: `挑戰服收 ${fmtDec(chalGrossItem)} 億 + 本服收 ${fmtDec(homeGrossForFee)} 億`
-      };
-
-      const chalNet4 = itemMeso + mesoForFee;
-      const chalGross4 = chalNet4 / (1 - tax);
-      const opt4 = {
-        name: "挑戰服全收幣 (挑戰服楓點付手續費)",
-        ntd: chalNet4 / effChal,
-        detail: `挑戰服收 ${fmtDec(chalGross4)} 億（實拿 ${fmtDec(chalNet4)} 億）`
-      };
-
-      const ptsForItem = (itemMeso / 10) * mmBuyPts;
-      const homeNet5 = ((ptsForItem + feePts) / mmSellPts) * 10;
-      const homeGross5 = homeNet5 / (1 - tax);
-      const opt5 = {
-        name: "本服全收幣轉點 (楓點付手續費)",
-        ntd: homeNet5 / effHome,
-        detail: `本服收 ${fmtDec(homeGross5)} 億（實拿 ${fmtDec(homeNet5)} 億）`
-      };
-
-      const homeNet6 = (ptsForItem / mmSellPts) * 10;
-      const homeGross6 = homeNet6 / (1 - tax);
-      const opt6 = {
-        name: "本服全收幣轉點 (現金付手續費)",
-        ntd: (homeNet6 / effHome) + feePts,
-        detail: `本服收 ${fmtDec(homeGross6)} 億 + 現金 ${fmtInt(feePts)} 點`
-      };
-
-      const options = [opt1, opt2, opt3, opt4, opt5, opt6].sort((a, b) => a.ntd - b.ntd);
-      const breakevenWan = (homeNet5 / (itemCash * (1 - tax))) * 10000;
-      const taxPct = Math.round(tax * 100);
-
-      let html = "";
-      options.forEach((opt, idx) => {
-        const isBest = idx === 0;
-        const diff = opt.ntd - itemCash;
-        const diffStr = Math.round(diff) === 0
-          ? "直購基準"
-          : (diff > 0 ? `比直購貴 ${fmtInt(diff)} 元` : `比直購省 ${fmtInt(Math.abs(diff))} 元`);
-
-        html += `
-          <div class="strategy-item ${isBest ? "best" : ""}">
-            <div class="strategy-top">
-              <div class="strategy-name">
-                ${isBest ? '<span class="badge-best">★ 最划算</span>' : `#${idx + 1} `}${opt.name}
-              </div>
-              <div class="strategy-price">${fmtInt(opt.ntd)} 元</div>
-            </div>
-            <div class="strategy-sub">
-              <span>${opt.detail}</span>
-              <span><strong>${diffStr}</strong></span>
-            </div>
-          </div>
-        `;
-      });
-
-      html += `
-        <div class="breakeven-box">
-          💡 黃金交叉點：本服收幣需高於「1 : ${fmtInt(breakevenWan)} 萬」（扣 ${taxPct}% 手續），本服全轉點才會比直購 ${fmtInt(itemCash)} 元便宜。
-        </div>
-      `;
-
-      document.getElementById("eq_result").innerHTML = html;
-    }
-
-    function clearEquip() {
-      ["eq_cash", "eq_meso", "eq_fee", "eq_home", "eq_chal", "eq_sell", "eq_buy"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-      document.getElementById("eq_err").style.display = "none";
-      document.getElementById("eq_result").innerHTML =
-        '<p class="placeholder-hint">請填寫上方所有欄位後，點擊「開始試算」</p>';
-    }
-
-    /* ================= 幣值與點數換算 ================= */
-    function calcRate(silent = false) {
-      const errBox = document.getElementById("rt_err");
-      errBox.style.display = "none";
-
-      const ids = ["rt_player", "rt_disc", "rt_buy", "rt_sell"];
-      const raw = ids.map(id => document.getElementById(id).value.trim());
-
-      if (raw.some(v => v === "")) {
-        if (!silent) {
-          errBox.textContent = "請確認上方 4 個欄位皆已填寫數字。";
-          errBox.style.display = "block";
-        }
-        return;
-      }
-
-      const [playerRateWan, discPct, mmBuy, mmSell] = raw.map(Number);
-      const tax = Number(document.querySelector('input[name="rt_tax"]:checked').value);
-
-      if (
-        playerRateWan <= 0 || discPct <= 0 || mmBuy <= 0 || mmSell <= 0 ||
-        raw.some(v => isNaN(Number(v)))
-      ) {
-        if (!silent) {
-          errBox.textContent = "所有數值皆必須大於 0。";
-          errBox.style.display = "block";
-        }
-        return;
-      }
-
-      const cardDisc = discPct / 100;
-      const effRateWan = playerRateWan * (1 - tax);
-      const effRateYi = effRateWan / 10000;
-
-      const cost10bPlayer = 10 / effRateYi;
-      const cost10bMarket = mmBuy * cardDisc;
-      const marketRateWan = (10 / cost10bMarket) * 10000;
-
-      let mesoVerdict = "";
-      if (cost10bPlayer < cost10bMarket) {
-        const savePct = (1 - cost10bPlayer / cost10bMarket) * 100;
-        mesoVerdict = `★ 結論：【跟玩家收幣】較划算，便宜約 ${fmtDec(savePct)}%`;
-      } else if (cost10bMarket < cost10bPlayer) {
-        const savePct = (1 - cost10bMarket / cost10bPlayer) * 100;
-        mesoVerdict = `★ 結論：【買點卡進楓幣商城】較划算，便宜約 ${fmtDec(savePct)}%`;
-      } else {
-        mesoVerdict = "★ 結論：兩種方式成本完全相同";
-      }
-
-      document.getElementById("rt_meso_res").innerHTML = `
-        <div class="rate-line">• <strong>跟玩家收幣：</strong>每 10 億需 <strong>${fmtDec(cost10bPlayer, 2)} 元</strong>（扣手續費後實拿 1 : ${fmtInt(effRateWan)} 萬）</div>
-        <div class="rate-line">• <strong>買點卡進商城：</strong>每 10 億需 <strong>${fmtDec(cost10bMarket, 2)} 元</strong>（換算幣值 1 : ${fmtInt(marketRateWan)} 萬）</div>
-        <div class="rate-verdict">${mesoVerdict}</div>
-      `;
-
-      const mesoFor100Pts = (100 / mmSell) * 10;
-      const cost100PtsPlayer = mesoFor100Pts / effRateYi;
-      const cost100PtsCard = 100 * cardDisc;
-
-      let ptsVerdict = "";
-      if (cost100PtsPlayer < cost100PtsCard) {
-        const savePct = (1 - cost100PtsPlayer / cost100PtsCard) * 100;
-        ptsVerdict = `★ 結論：【收幣換楓點】較划算，比買點卡省 ${fmtDec(savePct)}%（留意楓點使用限制）`;
-      } else if (cost100PtsCard < cost100PtsPlayer) {
-        const savePct = (1 - cost100PtsCard / cost100PtsPlayer) * 100;
-        ptsVerdict = `★ 結論：【直接買點卡】較划算，便宜約 ${fmtDec(savePct)}%`;
-      } else {
-        ptsVerdict = "★ 結論：兩種方式成本完全相同";
-      }
-
-      document.getElementById("rt_pts_res").innerHTML = `
-        <div class="rate-line">• <strong>收幣換楓點：</strong>每 100 點需 <strong>${fmtDec(cost100PtsPlayer, 2)} 元</strong>（相當於 <strong>${fmtDec(cost100PtsPlayer / 10, 2)} 折</strong>買點）</div>
-        <div class="rate-line">• <strong>直接買點卡：</strong>每 100 點需 <strong>${fmtDec(cost100PtsCard, 2)} 元</strong>（點卡 ${discPct}% 折數）</div>
-        <div class="rate-verdict">${ptsVerdict}</div>
-      `;
-    }
-
-    function clearRate() {
-      ["rt_player", "rt_disc", "rt_buy", "rt_sell"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-      document.getElementById("rt_err").style.display = "none";
-      document.getElementById("rt_meso_res").innerHTML =
-        '<p class="placeholder-hint">請填寫上方參數後點擊「開始換算」</p>';
-      document.getElementById("rt_pts_res").innerHTML =
-        '<p class="placeholder-hint">請填寫上方參數後點擊「開始換算」</p>';
-    }
-  </script>
-</body>
-</html>
+      const effChal = (
