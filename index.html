@@ -541,4 +541,187 @@
       }
 
       const effHome = (homeRateWan / 10000) * (1 - tax);
-      const effChal = (
+      const effChal = (chalRateWan / 10000) * (1 - tax);
+      const mesoForFee = (feePts / mmSellPts) * 10;
+      const chalGrossItem = itemMeso / (1 - tax);
+
+      const opt1 = {
+        name: "直接現金購買",
+        ntd: itemCash,
+        detail: `直接付款 ${fmtInt(itemCash)} 元`
+      };
+
+      const opt2 = {
+        name: "挑戰服收幣 + 現金付手續費",
+        ntd: (itemMeso / effChal) + feePts,
+        detail: `挑戰服收 ${fmtDec(chalGrossItem)} 億 + 現金 ${fmtInt(feePts)} 點`
+      };
+
+      const homeGrossForFee = mesoForFee / (1 - tax);
+      const opt3 = {
+        name: "挑戰服收幣 + 本服楓點付手續費",
+        ntd: (itemMeso / effChal) + (mesoForFee / effHome),
+        detail: `挑戰服收 ${fmtDec(chalGrossItem)} 億 + 本服收 ${fmtDec(homeGrossForFee)} 億`
+      };
+
+      const chalNet4 = itemMeso + mesoForFee;
+      const chalGross4 = chalNet4 / (1 - tax);
+      const opt4 = {
+        name: "挑戰服全收幣 (挑戰服楓點付手續費)",
+        ntd: chalNet4 / effChal,
+        detail: `挑戰服收 ${fmtDec(chalGross4)} 億（實拿 ${fmtDec(chalNet4)} 億）`
+      };
+
+      const ptsForItem = (itemMeso / 10) * mmBuyPts;
+      const homeNet5 = ((ptsForItem + feePts) / mmSellPts) * 10;
+      const homeGross5 = homeNet5 / (1 - tax);
+      const opt5 = {
+        name: "本服全收幣轉點 (楓點付手續費)",
+        ntd: homeNet5 / effHome,
+        detail: `本服收 ${fmtDec(homeGross5)} 億（實拿 ${fmtDec(homeNet5)} 億）`
+      };
+
+      const homeNet6 = (ptsForItem / mmSellPts) * 10;
+      const homeGross6 = homeNet6 / (1 - tax);
+      const opt6 = {
+        name: "本服全收幣轉點 (現金付手續費)",
+        ntd: (homeNet6 / effHome) + feePts,
+        detail: `本服收 ${fmtDec(homeGross6)} 億 + 現金 ${fmtInt(feePts)} 點`
+      };
+
+      const options = [opt1, opt2, opt3, opt4, opt5, opt6].sort((a, b) => a.ntd - b.ntd);
+      const breakevenWan = (homeNet5 / (itemCash * (1 - tax))) * 10000;
+      const taxPct = Math.round(tax * 100);
+
+      let html = "";
+      options.forEach((opt, idx) => {
+        const isBest = idx === 0;
+        const diff = opt.ntd - itemCash;
+        const diffStr = Math.round(diff) === 0
+          ? "直購基準"
+          : (diff > 0 ? `比直購貴 ${fmtInt(diff)} 元` : `比直購省 ${fmtInt(Math.abs(diff))} 元`);
+
+        html += `
+          <div class="strategy-item ${isBest ? "best" : ""}">
+            <div class="strategy-top">
+              <div class="strategy-name">
+                ${isBest ? '<span class="badge-best">★ 最划算</span>' : `#${idx + 1} `}${opt.name}
+              </div>
+              <div class="strategy-price">${fmtInt(opt.ntd)} 元</div>
+            </div>
+            <div class="strategy-sub">
+              <span>${opt.detail}</span>
+              <span><strong>${diffStr}</strong></span>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="breakeven-box">
+          💡 黃金交叉點：本服收幣需高於「1 : ${fmtInt(breakevenWan)} 萬」（扣 ${taxPct}% 手續），本服全轉點才會比直購 ${fmtInt(itemCash)} 元便宜。
+        </div>
+      `;
+
+      document.getElementById("eq_result").innerHTML = html;
+    }
+
+    function clearEquip() {
+      ["eq_cash", "eq_meso", "eq_fee", "eq_home", "eq_chal", "eq_sell", "eq_buy"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("eq_err").style.display = "none";
+      document.getElementById("eq_result").innerHTML =
+        '<p class="placeholder-hint">請填寫上方所有欄位後，點擊「開始試算」</p>';
+    }
+
+    /* ================= 幣值與點數換算 ================= */
+    function calcRate(silent = false) {
+      const errBox = document.getElementById("rt_err");
+      errBox.style.display = "none";
+
+      const ids = ["rt_player", "rt_disc", "rt_buy", "rt_sell"];
+      const raw = ids.map(id => document.getElementById(id).value.trim());
+
+      if (raw.some(v => v === "")) {
+        if (!silent) {
+          errBox.textContent = "請確認上方 4 個欄位皆已填寫數字。";
+          errBox.style.display = "block";
+        }
+        return;
+      }
+
+      const [playerRateWan, discPct, mmBuy, mmSell] = raw.map(Number);
+      const tax = Number(document.querySelector('input[name="rt_tax"]:checked').value);
+
+      if (
+        playerRateWan <= 0 || discPct <= 0 || mmBuy <= 0 || mmSell <= 0 ||
+        raw.some(v => isNaN(Number(v)))
+      ) {
+        if (!silent) {
+          errBox.textContent = "所有數值皆必須大於 0。";
+          errBox.style.display = "block";
+        }
+        return;
+      }
+
+      const cardDisc = discPct / 100;
+      const effRateWan = playerRateWan * (1 - tax);
+      const effRateYi = effRateWan / 10000;
+
+      const cost10bPlayer = 10 / effRateYi;
+      const cost10bMarket = mmBuy * cardDisc;
+      const marketRateWan = (10 / cost10bMarket) * 10000;
+
+      let mesoVerdict = "";
+      if (cost10bPlayer < cost10bMarket) {
+        const savePct = (1 - cost10bPlayer / cost10bMarket) * 100;
+        mesoVerdict = `★ 結論：【跟玩家收幣】較划算，便宜約 ${fmtDec(savePct)}%`;
+      } else if (cost10bMarket < cost10bPlayer) {
+        const savePct = (1 - cost10bMarket / cost10bPlayer) * 100;
+        mesoVerdict = `★ 結論：【買點卡進楓幣商城】較划算，便宜約 ${fmtDec(savePct)}%`;
+      } else {
+        mesoVerdict = "★ 結論：兩種方式成本完全相同";
+      }
+
+      document.getElementById("rt_meso_res").innerHTML = `
+        <div class="rate-line">• <strong>跟玩家收幣：</strong>每 10 億需 <strong>${fmtDec(cost10bPlayer, 2)} 元</strong>（扣手續費後實拿 1 : ${fmtInt(effRateWan)} 萬）</div>
+        <div class="rate-line">• <strong>買點卡進商城：</strong>每 10 億需 <strong>${fmtDec(cost10bMarket, 2)} 元</strong>（換算幣值 1 : ${fmtInt(marketRateWan)} 萬）</div>
+        <div class="rate-verdict">${mesoVerdict}</div>
+      `;
+
+      const mesoFor100Pts = (100 / mmSell) * 10;
+      const cost100PtsPlayer = mesoFor100Pts / effRateYi;
+      const cost100PtsCard = 100 * cardDisc;
+
+      let ptsVerdict = "";
+      if (cost100PtsPlayer < cost100PtsCard) {
+        const savePct = (1 - cost100PtsPlayer / cost100PtsCard) * 100;
+        ptsVerdict = `★ 結論：【收幣換楓點】較划算，比買點卡省 ${fmtDec(savePct)}%（留意楓點使用限制）`;
+      } else if (cost100PtsCard < cost100PtsPlayer) {
+        const savePct = (1 - cost100PtsCard / cost100PtsPlayer) * 100;
+        ptsVerdict = `★ 結論：【直接買點卡】較划算，便宜約 ${fmtDec(savePct)}%`;
+      } else {
+        ptsVerdict = "★ 結論：兩種方式成本完全相同";
+      }
+
+      document.getElementById("rt_pts_res").innerHTML = `
+        <div class="rate-line">• <strong>收幣換楓點：</strong>每 100 點需 <strong>${fmtDec(cost100PtsPlayer, 2)} 元</strong>（相當於 <strong>${fmtDec(cost100PtsPlayer / 10, 2)} 折</strong>買點）</div>
+        <div class="rate-line">• <strong>直接買點卡：</strong>每 100 點需 <strong>${fmtDec(cost100PtsCard, 2)} 元</strong>（點卡 ${discPct}% 折數）</div>
+        <div class="rate-verdict">${ptsVerdict}</div>
+      `;
+    }
+
+    function clearRate() {
+      ["rt_player", "rt_disc", "rt_buy", "rt_sell"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("rt_err").style.display = "none";
+      document.getElementById("rt_meso_res").innerHTML =
+        '<p class="placeholder-hint">請填寫上方參數後點擊「開始換算」</p>';
+      document.getElementById("rt_pts_res").innerHTML =
+        '<p class="placeholder-hint">請填寫上方參數後點擊「開始換算」</p>';
+    }
+  </script>
+</body>
+</html>
