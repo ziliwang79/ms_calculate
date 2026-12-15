@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="楓之谷計算機" />
+  <meta name="theme-color" content="#f3f5f8" />
   <title>楓之谷交易與幣值計算機</title>
   <style>
     :root {
@@ -54,7 +59,6 @@
       margin: 0;
     }
 
-    /* 分頁切換 */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -91,7 +95,6 @@
       display: block;
     }
 
-    /* 卡片區塊 */
     .card {
       background: var(--card);
       border-radius: 14px;
@@ -148,7 +151,6 @@
       box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.12);
     }
 
-    /* 手續費單選群組 */
     .tax-group {
       margin-top: 12px;
     }
@@ -198,7 +200,6 @@
       color: var(--primary);
     }
 
-    /* 按鈕列 */
     .btn-row {
       display: grid;
       grid-template-columns: 2fr 1fr;
@@ -244,7 +245,6 @@
       display: none;
     }
 
-    /* 結果項目 */
     .strategy-item {
       border: 1px solid #e5e7eb;
       border-radius: 10px;
@@ -276,7 +276,7 @@
       background: var(--best-text);
       color: #fff;
       font-size: 0.75rem;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       margin-right: 6px;
     }
@@ -341,47 +341,46 @@
   <div class="container">
     <header>
       <h1>🍁 楓之谷交易與幣值計算機</h1>
-      <p>跨服買裝策略比較 ＆ 收幣／點卡划算度換算</p>
+      <p>跨服買裝成本估算 ＆ 收幣／點卡最佳化分析</p>
     </header>
 
-    <!-- 分頁切換 -->
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('equip', this)">跨服買裝計算</button>
-      <button class="tab-btn" onclick="switchTab('rate', this)">幣值與點數換算</button>
+      <button class="tab-btn active" onclick="switchTab('equip', this)">跨服拍賣成本計算</button>
+      <button class="tab-btn" onclick="switchTab('rate', this)">收幣與收點最佳化計算</button>
     </div>
 
     <!-- ==================== 分頁一：跨服買裝計算 ==================== -->
     <div id="panel-equip" class="panel active">
       <div class="card">
-        <div class="card-title">參數設定（請輸入當前市價）</div>
+        <div class="card-title">當前市價參數設定 </div>
         <div class="grid-2">
           <div class="field">
             <label for="eq_cash">目標物現金價（台幣）</label>
-            <input id="eq_cash" type="number" inputmode="decimal" step="any" placeholder="例：17000" onkeydown="if(event.key==='Enter') calcEquip()" />
+            <input id="eq_cash" type="number" inputmode="decimal" step="any" onkeydown="if(event.key==='Enter') calcEquip()" />
           </div>
           <div class="field">
             <label for="eq_meso">目標物楓幣價（億）</label>
-            <input id="eq_meso" type="number" inputmode="decimal" step="any" placeholder="例：3918.89" onkeydown="if(event.key==='Enter') calcEquip()" />
+            <input id="eq_meso" type="number" inputmode="decimal" step="any" onkeydown="if(event.key==='Enter') calcEquip()" />
           </div>
           <div class="field">
             <label for="eq_fee">跨服手續費（楓點）</label>
-            <input id="eq_fee" type="number" inputmode="decimal" step="any" placeholder="例：1881" onkeydown="if(event.key==='Enter') calcEquip()" />
+            <input id="eq_fee" type="number" inputmode="decimal" step="any" onkeydown="if(event.key==='Enter') calcEquip()" />
           </div>
           <div class="field">
             <label for="eq_home">本服收幣幣值（萬 / 1台幣）</label>
-            <input id="eq_home" type="number" inputmode="decimal" step="any" placeholder="例：2700" onkeydown="if(event.key==='Enter') calcEquip()" />
+            <input id="eq_home" type="number" inputmode="decimal" step="any" onkeydown="if(event.key==='Enter') calcEquip()" />
           </div>
           <div class="field">
             <label for="eq_chal">挑戰服收幣幣值（萬 / 1台幣）</label>
-            <input id="eq_chal" type="number" inputmode="decimal" step="any" placeholder="例：2700" onkeydown="if(event.key==='Enter') calcEquip()" />
+            <input id="eq_chal" type="number" inputmode="decimal" step="any" onkeydown="if(event.key==='Enter') calcEquip()" />
           </div>
           <div class="field">
             <label for="eq_sell">楓幣商城：賣 10 億換幾點</label>
-            <input id="eq_sell" type="number" inputmode="decimal" step="any" placeholder="例：50" onkeydown="if(event.key==='Enter') calcEquip()" />
+            <input id="eq_sell" type="number" inputmode="decimal" step="any" onkeydown="if(event.key==='Enter') calcEquip()" />
           </div>
           <div class="field">
             <label for="eq_buy">楓幣商城：幾點買 10 億</label>
-            <input id="eq_buy" type="number" inputmode="decimal" step="any" placeholder="例：51" onkeydown="if(event.key==='Enter') calcEquip()" />
+            <input id="eq_buy" type="number" inputmode="decimal" step="any" onkeydown="if(event.key==='Enter') calcEquip()" />
           </div>
         </div>
 
@@ -421,23 +420,23 @@
     <!-- ==================== 分頁二：幣值與點數換算 ==================== -->
     <div id="panel-rate" class="panel">
       <div class="card">
-        <div class="card-title">市場參數設定</div>
+        <div class="card-title">幣值相關設定 </div>
         <div class="grid-2">
           <div class="field">
             <label for="rt_player">收幣幣值（萬 / 1台幣）</label>
-            <input id="rt_player" type="number" inputmode="decimal" step="any" placeholder="例：2200" onkeydown="if(event.key==='Enter') calcRate()" />
+            <input id="rt_player" type="number" inputmode="decimal" step="any" onkeydown="if(event.key==='Enter') calcRate()" />
           </div>
           <div class="field">
             <label for="rt_disc">點卡折數（%，原價填 100）</label>
-            <input id="rt_disc" type="number" inputmode="decimal" step="any" placeholder="例：95 或 100" onkeydown="if(event.key==='Enter') calcRate()" />
+            <input id="rt_disc" type="number" inputmode="decimal" step="any" onkeydown="if(event.key==='Enter') calcRate()" />
           </div>
           <div class="field">
             <label for="rt_buy">楓幣商城：幾點買 10 億</label>
-            <input id="rt_buy" type="number" inputmode="decimal" step="any" placeholder="例：51" onkeydown="if(event.key==='Enter') calcRate()" />
+            <input id="rt_buy" type="number" inputmode="decimal" step="any" onkeydown="if(event.key==='Enter') calcRate()" />
           </div>
           <div class="field">
             <label for="rt_sell">楓幣商城：賣 10 億得幾點</label>
-            <input id="rt_sell" type="number" inputmode="decimal" step="any" placeholder="例：50" onkeydown="if(event.key==='Enter') calcRate()" />
+            <input id="rt_sell" type="number" inputmode="decimal" step="any" onkeydown="if(event.key==='Enter') calcRate()" />
           </div>
         </div>
 
@@ -511,7 +510,7 @@
 
       if (raw.some(v => v === "")) {
         if (!silent) {
-          errBox.textContent = "⚠️ 請確認上方 7 個欄位皆已填寫數字。";
+          errBox.textContent = "請確認上方 7 個欄位皆已填寫數字。";
           errBox.style.display = "block";
         }
         return;
@@ -526,7 +525,7 @@
         raw.some(v => isNaN(Number(v)))
       ) {
         if (!silent) {
-          errBox.textContent = "⚠️ 價格與幣值必須大於 0（跨服手續費不可為負數）。";
+          errBox.textContent = "價格與幣值必須大於 0（跨服手續費不可為負數）。";
           errBox.style.display = "block";
         }
         return;
@@ -537,21 +536,18 @@
       const mesoForFee = (feePts / mmSellPts) * 10;
       const chalGrossItem = itemMeso / (1 - tax);
 
-      // 1. 直接現金購買
       const opt1 = {
         name: "直接現金購買",
         ntd: itemCash,
         detail: `直接付款 ${fmtInt(itemCash)} 元`
       };
 
-      // 2. 挑戰服收幣 + 現金付手續費
       const opt2 = {
         name: "挑戰服收幣 + 現金付手續費",
         ntd: (itemMeso / effChal) + feePts,
         detail: `挑戰服收 ${fmtDec(chalGrossItem)} 億 + 現金 ${fmtInt(feePts)} 點`
       };
 
-      // 3. 挑戰服收幣 + 本服楓點付手續費
       const homeGrossForFee = mesoForFee / (1 - tax);
       const opt3 = {
         name: "挑戰服收幣 + 本服楓點付手續費",
@@ -559,7 +555,6 @@
         detail: `挑戰服收 ${fmtDec(chalGrossItem)} 億 + 本服收 ${fmtDec(homeGrossForFee)} 億`
       };
 
-      // 4. 挑戰服全收幣 (挑戰服楓點付手續費)
       const chalNet4 = itemMeso + mesoForFee;
       const chalGross4 = chalNet4 / (1 - tax);
       const opt4 = {
@@ -568,7 +563,6 @@
         detail: `挑戰服收 ${fmtDec(chalGross4)} 億（實拿 ${fmtDec(chalNet4)} 億）`
       };
 
-      // 5. 本服全收幣轉點 (楓點付手續費)
       const ptsForItem = (itemMeso / 10) * mmBuyPts;
       const homeNet5 = ((ptsForItem + feePts) / mmSellPts) * 10;
       const homeGross5 = homeNet5 / (1 - tax);
@@ -578,7 +572,6 @@
         detail: `本服收 ${fmtDec(homeGross5)} 億（實拿 ${fmtDec(homeNet5)} 億）`
       };
 
-      // 6. 本服全收幣轉點 (現金付手續費)
       const homeNet6 = (ptsForItem / mmSellPts) * 10;
       const homeGross6 = homeNet6 / (1 - tax);
       const opt6 = {
@@ -617,7 +610,7 @@
 
       html += `
         <div class="breakeven-box">
-          💡 黃金交叉點：本服收幣需高於「1 : ${fmtInt(breakevenWan)} 萬」（扣 ${taxPct}% 稅前），本服全轉點才會比直購 ${fmtInt(itemCash)} 元便宜。
+          💡 黃金交叉點：本服收幣需高於「1 : ${fmtInt(breakevenWan)} 萬」（扣 ${taxPct}% 手續），本服全轉點才會比直購 ${fmtInt(itemCash)} 元便宜。
         </div>
       `;
 
@@ -643,7 +636,7 @@
 
       if (raw.some(v => v === "")) {
         if (!silent) {
-          errBox.textContent = "⚠️ 請確認上方 4 個欄位皆已填寫數字。";
+          errBox.textContent = "請確認上方 4 個欄位皆已填寫數字。";
           errBox.style.display = "block";
         }
         return;
@@ -657,7 +650,7 @@
         raw.some(v => isNaN(Number(v)))
       ) {
         if (!silent) {
-          errBox.textContent = "⚠️ 所有數值皆必須大於 0。";
+          errBox.textContent = "所有數值皆必須大於 0。";
           errBox.style.display = "block";
         }
         return;
@@ -667,7 +660,6 @@
       const effRateWan = playerRateWan * (1 - tax);
       const effRateYi = effRateWan / 10000;
 
-      // 情境一：需要楓幣 (以 10 億為基準)
       const cost10bPlayer = 10 / effRateYi;
       const cost10bMarket = mmBuy * cardDisc;
       const marketRateWan = (10 / cost10bMarket) * 10000;
@@ -684,12 +676,11 @@
       }
 
       document.getElementById("rt_meso_res").innerHTML = `
-        <div class="rate-line">• <strong>跟玩家收幣：</strong>每 10 億需 <strong>${fmtDec(cost10bPlayer, 2)} 元</strong>（扣稅後實拿 1 : ${fmtInt(effRateWan)} 萬）</div>
+        <div class="rate-line">• <strong>跟玩家收幣：</strong>每 10 億需 <strong>${fmtDec(cost10bPlayer, 2)} 元</strong>（扣手續費後實拿 1 : ${fmtInt(effRateWan)} 萬）</div>
         <div class="rate-line">• <strong>買點卡進商城：</strong>每 10 億需 <strong>${fmtDec(cost10bMarket, 2)} 元</strong>（換算幣值 1 : ${fmtInt(marketRateWan)} 萬）</div>
         <div class="rate-verdict">${mesoVerdict}</div>
       `;
 
-      // 情境二：需要點數 (以 100 點為基準)
       const mesoFor100Pts = (100 / mmSell) * 10;
       const cost100PtsPlayer = mesoFor100Pts / effRateYi;
       const cost100PtsCard = 100 * cardDisc;
